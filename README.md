@@ -69,17 +69,18 @@ they are not included in the Controller-model ranking. See the
 We evaluated eight Controllers on all 160 Type I questions and 80 paired
 coding tasks. In Types II and III, Qwen3.7-Plus serves as both Worker and
 Reporter. Each coding score covers 240 runs and uses Core checks for SCBench.
+Models are sorted by Type III SSR.
 
 | Controller | Type I accuracy | Type II SSR | Type III SSR |
 | --- | ---: | ---: | ---: |
-| Qwen3.6-35B-A3B | 43.125% | 55.83% | 33.75% |
+| GPT-5.5 | **61.875%** | 56.67% | **36.25%** |
+| Kimi K3 | 61.250% | 56.67% | 34.58% |
 | Qwen3.7-Plus | 60.625% | 56.67% | 34.17% |
+| Qwen3.6-35B-A3B | 43.125% | 55.83% | 33.75% |
+| Claude Opus 4.8 | 56.250% | **58.75%** | 33.75% |
+| GPT-5.6 Luna | 47.500% | 52.92% | 30.83% |
 | DeepSeek-V4-Flash-0731 | 45.625% | 50.83% | 28.33% |
 | GLM 5.2 | 54.375% | 40.42% | 24.17% |
-| GPT-5.5 | **61.875%** | 56.67% | **36.25%** |
-| Claude Opus 4.8 | 56.250% | **58.75%** | 33.75% |
-| Kimi K3 | 61.250% | 56.67% | 34.58% |
-| GPT-5.6 Luna | 47.500% | 52.92% | 30.83% |
 
 The [interactive leaderboard](https://amap-ml.github.io/LoopArena/#results)
 also shows reference policies and estimated costs. Its
