@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="LoopArena benchmarks models as runtime Controllers for Loop Engineering on long-horizon coding tasks."
+      content="Official implementation of LoopArena (ICLR 2027). Compare eight models on how well they guide a coding agent through long-running tasks."
     />
     <meta name="theme-color" content="#07111f" />
     <meta property="og:type" content="website" />
@@ -15,7 +15,7 @@
     />
     <meta
       property="og:description"
-      content="An execution-grounded benchmark for the models that guide separate coding agents through long-running tasks."
+      content="ICLR 2027 · Explore the paper, benchmark and results for eight Controllers on 160 control questions and 80 paired coding tasks."
     />
     <meta property="og:url" content="https://amap-ml.github.io/LoopArena/" />
     <meta
@@ -88,6 +88,7 @@
           <a href="#results">Leaderboard</a>
           <a href="#benchmark">Benchmark</a>
           <a href="#quickstart">Quickstart</a>
+          <a href="#citation">Citation</a>
           <a class="nav-cta" href="https://github.com/AMAP-ML/LoopArena">GitHub</a>
         </nav>
       </div>
@@ -103,16 +104,15 @@
         <div class="hero-shade" aria-hidden="true"></div>
         <div class="hero-grid" aria-hidden="true"></div>
         <div class="hero-content shell">
-          <p class="eyebrow"><span class="pulse-dot"></span> Runtime control for long-horizon coding agents</p>
-          <h1 id="hero-title" aria-label="LoopArena: Models as runtime Controllers for Loop Engineering">
+          <p class="eyebrow"><span class="pulse-dot"></span> Accepted at ICLR 2027</p>
+          <h1 id="hero-title">
             <span class="hero-title-name">LoopArena:</span>
-            <span class="hero-title-tagline">Models as runtime Controllers <br />for <span class="hero-title-accent">Loop Engineering</span></span>
+            <span class="hero-title-tagline">Benchmarking Models as Runtime Controllers for <span class="hero-title-accent">Loop Engineering</span></span>
           </h1>
           <p class="hero-copy">
-            Loop Engineering organizes long-running coding work around loops that monitor progress,
-            assign work, run checks, and decide what an agent should do next. LoopArena evaluates
-            the model in that loop—the <strong>Controller</strong>—while a separate Worker and the
-            execution setup stay fixed.
+            How well can a model guide a coding agent? LoopArena tests whether a
+            <strong>Controller</strong> can spot unfinished work, ask for the right checks
+            and decide when to stop.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#results">View Controller ranking <span>↓</span></a>
@@ -132,7 +132,7 @@
               <span>GitHub</span><span aria-hidden="true">↗</span>
             </a>
             <a class="resource-link" href="https://github.com/AMAP-ML/LoopArena/blob/HEAD/docs/protocol.md">Protocol</a>
-            <a class="resource-link" href="#results">Results</a>
+            <a class="resource-link" href="#citation">BibTeX</a>
           </div>
         </div>
       </section>
@@ -144,6 +144,21 @@
             <h2 id="news-title">News</h2>
           </div>
           <div class="news-list">
+            <article class="news-item">
+              <time datetime="2026-12-24">December 24, 2026</time>
+              <div>
+                <h3>LoopArena has been accepted at ICLR 2027! Merry Christmas! 🎄</h3>
+                <p>Read the <a href="https://arxiv.org/abs/2608.28281">paper</a> or
+                  <a href="#citation">get the citation</a>.</p>
+              </div>
+            </article>
+            <article class="news-item">
+              <time datetime="2026-12-24">December 24, 2026</time>
+              <div>
+                <h3>Kimi K3 and GPT-5.6 Luna join the leaderboard.</h3>
+                <p>You can now <a href="#results">compare eight Controllers</a> across all three settings.</p>
+              </div>
+            </article>
             <article class="news-item">
               <time datetime="2026-10-14">October 14, 2026</time>
               <div>
@@ -170,7 +185,7 @@
         <div class="shell">
           <div class="results-heading">
             <h2 id="results-title">Leaderboard</h2>
-            <p>Type I scores contract choices; Type II/III compare Controllers with a shared Worker and Reporter.</p>
+            <p>Type I scores 160 contract choices. Types II and III each cover 240 runs per Controller with Qwen3.7-Plus as Worker and Reporter.</p>
           </div>
 
           <div class="leaderboard-panel">
@@ -180,7 +195,7 @@
                 <button type="button" aria-pressed="false" data-setting="type2">Type II</button>
                 <button type="button" aria-pressed="true" data-setting="type3">Type III</button>
               </div>
-              <span class="release-version">160 / 80 / 80</span>
+              <span class="release-version">8 Controllers</span>
               <noscript><span class="noscript-note">Type III is shown below; download the data for all settings.</span></noscript>
             </div>
             <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable leaderboard table">
@@ -196,11 +211,13 @@
                 </thead>
                 <tbody data-leaderboard-body>
                   <tr><td>1</td><td class="method-cell">GPT-5.5</td><td class="score-cell"><strong>36.25%</strong></td><td>$34.68</td></tr>
-                  <tr><td>2</td><td class="method-cell">Qwen3.7-Plus</td><td class="score-cell"><strong>34.17%</strong></td><td>$12.69</td></tr>
-                  <tr><td>3</td><td class="method-cell">Qwen3.6-35B-A3B</td><td class="score-cell"><strong>33.75%</strong></td><td>$11.58</td></tr>
-                  <tr><td>3</td><td class="method-cell">Claude Opus 4.8</td><td class="score-cell"><strong>33.75%</strong></td><td>$20.63</td></tr>
-                  <tr><td>5</td><td class="method-cell">DeepSeek-V4-Flash-0731</td><td class="score-cell"><strong>28.33%</strong></td><td>$32.66</td></tr>
-                  <tr><td>6</td><td class="method-cell">GLM 5.2</td><td class="score-cell"><strong>24.17%</strong></td><td>$11.97</td></tr>
+                  <tr><td>2</td><td class="method-cell">Kimi K3</td><td class="score-cell"><strong>34.58%</strong></td><td>$34.32</td></tr>
+                  <tr><td>3</td><td class="method-cell">Qwen3.7-Plus</td><td class="score-cell"><strong>34.17%</strong></td><td>$12.69</td></tr>
+                  <tr><td>4</td><td class="method-cell">Qwen3.6-35B-A3B</td><td class="score-cell"><strong>33.75%</strong></td><td>$11.58</td></tr>
+                  <tr><td>4</td><td class="method-cell">Claude Opus 4.8</td><td class="score-cell"><strong>33.75%</strong></td><td>$20.63</td></tr>
+                  <tr><td>6</td><td class="method-cell">GPT-5.6 Luna</td><td class="score-cell"><strong>30.83%</strong></td><td>$46.15</td></tr>
+                  <tr><td>7</td><td class="method-cell">DeepSeek-V4-Flash-0731</td><td class="score-cell"><strong>28.33%</strong></td><td>$32.66</td></tr>
+                  <tr><td>8</td><td class="method-cell">GLM 5.2</td><td class="score-cell"><strong>24.17%</strong></td><td>$11.97</td></tr>
                   <tr><td>—</td><td class="method-cell">No control</td><td class="score-cell"><strong>27.50%</strong></td><td>$2.61</td></tr>
                   <tr><td>—</td><td class="method-cell">Fixed control</td><td class="score-cell"><strong>31.25%</strong></td><td>$9.47</td></tr>
                 </tbody>
@@ -208,7 +225,7 @@
             </div>
             <p class="sr-only" role="status" aria-live="polite" data-leaderboard-status></p>
             <div class="leaderboard-note">
-              <p data-results-note>Higher scores and lower costs are better. Reference policies are not ranked.</p>
+              <p data-results-note>Costs are estimates without cache discounts. Reference policies are unranked.</p>
               <a href="data/results.json" download>Download aggregate leaderboard (.json)</a>
             </div>
           </div>
@@ -266,6 +283,8 @@
           <figure class="harness-frame">
             <img
               src="assets/looparena-harness.png"
+              width="1932"
+              height="1132"
               loading="lazy"
               alt="LoopArena harness showing the Controller-guided outer loop and no-control reference sharing the same Worker and task evaluator"
             />
@@ -343,8 +362,9 @@
             <p class="section-kicker">Type I smoke test</p>
             <h2 id="quickstart-title">Verify your setup in three steps.</h2>
             <p>
-              Type I needs no Docker and makes one model call in this smoke test. It is the fastest
-              way to verify installation, endpoint configuration, and output accounting.
+              Try one question with a single model call. You only need Python and
+              an OpenAI-compatible endpoint. For SCBench, install the extra evaluator
+              dependency in the <a class="text-link" href="https://github.com/AMAP-ML/LoopArena/blob/HEAD/docs/setup.md">setup guide</a>.
             </p>
             <ol class="step-list">
               <li><span>1</span><div><strong>Install</strong><small>Python 3.10+ and the gateway extra</small></div></li>
@@ -378,22 +398,28 @@
     --model <span class="variable">MODEL_ID</span> \
     --output runs/type1-smoke.jsonl \
     --limit 1 --concurrency 1</code></pre>
-            <button class="copy-button" type="button" data-copy-quickstart aria-live="polite">Copy commands</button>
+            <button class="copy-button" type="button" aria-live="polite">Copy commands</button>
           </div>
         </div>
       </section>
 
-      <section class="section team-section">
-        <div class="shell team-callout">
+      <section id="citation" class="section citation-section" aria-labelledby="citation-title">
+        <div class="shell news-layout">
           <div>
-            <p class="section-kicker">Built by DreamX Team</p>
-            <h2>Measure the model that decides what happens next.</h2>
+            <p class="section-kicker">ICLR 2027</p>
+            <h2 id="citation-title">Citation</h2>
+            <a class="text-link" href="https://arxiv.org/abs/2608.28281">Read the paper ↗</a>
           </div>
-          <div class="team-actions">
-            <a class="button button-primary" href="https://github.com/AMAP-ML/LoopArena">View on GitHub</a>
-            <a class="button button-secondary" href="https://arxiv.org/abs/2608.28281">arXiv Paper</a>
-            <a class="button button-secondary" href="https://huggingface.co/papers/2608.28281">Hugging Face Paper</a>
-            <a class="button button-secondary" href="https://www.modelscope.cn/papers/2608.28281">ModelScope Paper</a>
+          <div class="terminal-card">
+            <pre><code>@inproceedings{wang2027looparena,
+  title = {{LoopArena}: Benchmarking Models as Runtime Controllers for Loop Engineering},
+  author = {Yi Wang and Haopeng Zhang and Chengxiang Huang and Rui Dai and
+            Kaikui Liu and Piotr Koniusz and Xiangxiang Chu},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
+  url = {https://arxiv.org/abs/2608.28281}
+}</code></pre>
+            <button class="copy-button" type="button" aria-live="polite">Copy BibTeX</button>
           </div>
         </div>
       </section>
@@ -401,16 +427,16 @@
 
     <footer>
       <div class="shell footer-grid">
-        <div><strong><span aria-hidden="true">↻</span> LoopArena</strong><p>Models as runtime Controllers for Loop Engineering.</p></div>
+        <div><strong><span aria-hidden="true">↻</span> LoopArena</strong><p>Official implementation · ICLR 2027</p></div>
         <div class="footer-links">
           <a href="https://arxiv.org/abs/2608.28281">arXiv Paper</a>
           <a href="https://huggingface.co/papers/2608.28281">Hugging Face Paper</a>
           <a href="https://www.modelscope.cn/papers/2608.28281">ModelScope Paper</a>
           <a href="https://github.com/AMAP-ML/LoopArena">GitHub</a>
           <a href="https://github.com/AMAP-ML/LoopArena/blob/HEAD/docs/protocol.md">Protocol</a>
-          <a href="https://github.com/AMAP-ML/LoopArena/blob/HEAD/LICENSE">License</a>
+          <a href="https://github.com/AMAP-ML/LoopArena/blob/HEAD/LICENSE">Apache-2.0</a>
         </div>
-        <p class="footer-credit">DreamX Team · Apache-2.0</p>
+        <p class="footer-credit"><strong>DreamX Team</strong><br>AMAP, Alibaba Group</p>
       </div>
     </footer>
   </body>

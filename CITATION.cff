@@ -10,8 +10,8 @@ url: "https://amap-ml.github.io/LoopArena/"
 license: Apache-2.0
 
 preferred-citation:
-  type: article
-  journal: "arXiv preprint arXiv:2608.28281"
+  type: conference-paper
+  collection-title: "International Conference on Learning Representations"
   title: "LoopArena: Benchmarking Models as Runtime Controllers for Loop Engineering"
   authors:
     - family-names: "Wang"
@@ -28,7 +28,7 @@ preferred-citation:
       given-names: "Piotr"
     - family-names: "Chu"
       given-names: "Xiangxiang"
-  year: 2026
+  year: 2027
   identifiers:
     - type: url
       value: "https://arxiv.org/abs/2608.28281"

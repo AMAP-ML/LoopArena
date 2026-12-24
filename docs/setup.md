@@ -1,7 +1,14 @@
 # Data preparation and execution
 
-Run from the source checkout after installing the package. Set `OPENAI_BASE_URL`
-and `OPENAI_API_KEY` for an OpenAI-compatible service; see `.env.example`.
+From the repository root, install LoopArena with Python 3.10+.
+
+```sh
+python -m pip install -e '.[gateway,scbench]'
+```
+
+This includes `uv` for the SCBench evaluator. For Type I alone, `.[gateway]`
+is sufficient. Set `OPENAI_BASE_URL` and `OPENAI_API_KEY` for an
+OpenAI-compatible service as shown in [`.env.example`](../.env.example).
 Model IDs must be supplied explicitly and must be accepted by the configured
 endpoint. Actual runs require `--model` for Type I and `--worker-model` for
 Type II/III; `--controller-model` is required only for a model Controller.

@@ -296,8 +296,9 @@ img {
 
 .hero-title-tagline {
   display: block;
+  max-width: 13.5em;
   margin-top: 0.22em;
-  font-size: 0.58em;
+  font-size: 0.53em;
   line-height: 1.05;
   letter-spacing: -0.045em;
 }
@@ -335,8 +336,7 @@ img {
   line-height: 1.7;
 }
 
-.hero-actions,
-.team-actions {
+.hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -479,8 +479,8 @@ img {
 
 .news-item {
   display: grid;
-  grid-template-columns: 130px 1fr;
-  gap: 30px;
+  grid-template-columns: 9rem 1fr;
+  gap: 1.25rem;
   padding: 24px 0;
   border-bottom: 1px solid var(--line);
 }
@@ -507,8 +507,7 @@ img {
 
 .split-heading h2,
 .center-heading h2,
-.quickstart-copy h2,
-.team-callout h2 {
+.quickstart-copy h2 {
   margin: 0;
   font-size: clamp(2.35rem, 4.5vw, 4.3rem);
   line-height: 1.06;
@@ -590,6 +589,7 @@ img {
 
 .harness-frame img {
   width: 100%;
+  height: auto;
 }
 
 .harness-frame figcaption {
@@ -1029,27 +1029,17 @@ tbody tr:hover td {
   }
 }
 
-.team-section {
+.citation-section {
   background:
     radial-gradient(circle at 20% 50%, rgba(24, 185, 255, 0.1), transparent 30%),
     radial-gradient(circle at 80% 50%, rgba(255, 191, 82, 0.07), transparent 30%),
     var(--bg);
 }
 
-.team-callout {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 50px;
-}
-
-.team-callout h2 {
-  max-width: 720px;
-}
-
-.team-actions {
-  flex: 0 0 auto;
-  margin: 0;
+.citation-section pre {
+  min-height: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 footer {
@@ -1099,7 +1089,6 @@ footer {
   .ladder-card { min-height: auto; }
   .ladder-card dl { position: static; margin-top: 38px; }
   .quickstart-layout { grid-template-columns: 1fr; }
-  .team-callout { align-items: flex-start; flex-direction: column; }
   .footer-grid { grid-template-columns: 1fr auto; }
   .footer-credit { grid-column: 1 / -1; text-align: left; }
 }
@@ -1133,8 +1122,6 @@ footer {
   .method-cell { min-width: 168px; }
   .score-cell { min-width: 145px; }
   .terminal-card pre { padding: 20px; font-size: 0.71rem; }
-  .team-actions { width: 100%; }
-  .team-actions .button { width: 100%; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-links { flex-wrap: wrap; }
 }
@@ -1143,9 +1130,8 @@ footer {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    transition: none !important;
+    animation: none !important;
   }
 
   .motion-ready .reveal-item {

@@ -3,7 +3,13 @@
   <img src="docs/assets/looparena-wordmark.png" width="100%" alt="LoopArena">
 </p>
 
-<p align="center"><strong>DreamX Team</strong></p>
+<p align="center">
+  Official implementation of <a href="https://arxiv.org/abs/2608.28281"><strong>LoopArena: Benchmarking Models as Runtime Controllers for Loop Engineering</strong></a> (ICLR 2027).
+</p>
+<p align="center">
+  <strong>DreamX Team</strong><br>
+  AMAP, Alibaba Group
+</p>
 
 <p align="center">
   <a href="https://arxiv.org/abs/2608.28281">Paper</a> ·
@@ -13,23 +19,26 @@
 </p>
 
 <p align="center">
-  <a href="pyproject.toml"><img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white"></a>
+  <a href="#citation"><img alt="ICLR 2027" src="https://img.shields.io/badge/ICLR-2027-1579A5"></a>
+  <a href="setup.cfg"><img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white"></a>
   <a href="LICENSE"><img alt="Apache 2.0" src="https://img.shields.io/badge/License-Apache--2.0-D22128"></a>
 </p>
 
-**LoopArena** evaluates models as runtime Controllers of a separate coding
-Worker. The Controller reviews progress, assigns the next step, requests
-verification, and decides when to stop. Type II/III compare Controller models
-with a shared Worker, Reporter, task, budget, and source-native evaluator.
+**LoopArena** measures how well a model can guide a separate coding agent.
+The model under test (the Controller) reviews progress, decides what the
+Worker should do or verify next, and determines when to stop.
 
 ## News
 
-- **October 14, 2026:** We expanded LoopArena from 90 to **160 Type I questions**
+- **December 24, 2026** 🎉 Our [paper](https://arxiv.org/abs/2608.28281) has been accepted at **ICLR 2027**! Merry Christmas! 🎄
+- **December 24, 2026** We added **Kimi K3** and **GPT-5.6 Luna** to the
+  [leaderboard](https://amap-ml.github.io/LoopArena/#results). You can now compare eight Controllers across all three settings.
+- **October 14, 2026** We expanded LoopArena from 90 to **160 Type I questions**
   and from 27 to **80 paired Type II/III coding tasks**. The coding tasks span
   SCBench, BeyondSWE, and LoopsBench. See the updated
   [leaderboard](https://amap-ml.github.io/LoopArena/#results) and
   [setup guide](docs/setup.md).
-- **August 28, 2026:** The [LoopArena paper](https://arxiv.org/abs/2608.28281) and
+- **August 28, 2026** The [LoopArena paper](https://arxiv.org/abs/2608.28281) and
   open-source benchmark were released.
 
 ## Benchmark
@@ -57,18 +66,20 @@ they are not included in the Controller-model ranking. See the
 
 ## Results
 
-The main panels evaluate six Controller models. All Type II/III Controller
-panels use Qwen3.7-Plus as the shared Worker and Reporter. The table shows the
-primary Core-based score; each coding-task panel has 240 runs.
+We evaluated eight Controllers on all 160 Type I questions and 80 paired
+coding tasks. In Types II and III, Qwen3.7-Plus serves as both Worker and
+Reporter. Each coding score covers 240 runs and uses Core checks for SCBench.
 
 | Controller | Type I accuracy | Type II SSR | Type III SSR |
 | --- | ---: | ---: | ---: |
-| Qwen3.6-35B-A3B | 43.13% | 55.83% | 33.75% |
-| Qwen3.7-Plus | 60.63% | 56.67% | 34.17% |
-| DeepSeek-V4-Flash-0731 | 45.63% | 50.83% | 28.33% |
-| GLM 5.2 | 54.38% | 40.42% | 24.17% |
-| GPT-5.5 | 61.88% | 56.67% | 36.25% |
-| Claude Opus 4.8 | 56.25% | 58.75% | 33.75% |
+| Qwen3.6-35B-A3B | 43.125% | 55.83% | 33.75% |
+| Qwen3.7-Plus | 60.625% | 56.67% | 34.17% |
+| DeepSeek-V4-Flash-0731 | 45.625% | 50.83% | 28.33% |
+| GLM 5.2 | 54.375% | 40.42% | 24.17% |
+| GPT-5.5 | **61.875%** | 56.67% | **36.25%** |
+| Claude Opus 4.8 | 56.250% | **58.75%** | 33.75% |
+| Kimi K3 | 61.250% | 56.67% | 34.58% |
+| GPT-5.6 Luna | 47.500% | 52.92% | 30.83% |
 
 The [interactive leaderboard](https://amap-ml.github.io/LoopArena/#results)
 also shows reference policies and estimated costs. Its
@@ -77,14 +88,16 @@ normalized no-cache inference estimates, not invoices.
 
 ## Quick start
 
-Install Python 3.10+ and the model-gateway dependency:
+To try one Type I question, use Python 3.10+ and run the following commands.
 
 ```sh
+git clone https://github.com/AMAP-ML/LoopArena.git
+cd LoopArena
 python -m pip install -e '.[gateway]'
 ```
 
-Configure an OpenAI-compatible endpoint using [`.env.example`](.env.example)
-or environment variables. Model IDs are supplied explicitly:
+Set your OpenAI-compatible endpoint and key as shown in [`.env.example`](.env.example).
+Replace `MODEL_ID` with a model available at that endpoint.
 
 ```sh
 export OPENAI_API_KEY=YOUR_API_KEY
@@ -94,14 +107,13 @@ looparena-type1-run --data benchmarks/type1/questions \
   --model MODEL_ID --preflight-only
 
 looparena-type1-run --data benchmarks/type1/questions \
-  --model MODEL_ID --output runs/type1-smoke.jsonl --limit 1
+  --model MODEL_ID --output runs/type1-smoke.jsonl --limit 1 --concurrency 1
 ```
 
-Type II/III require the pinned upstream task data, starting workspaces, and
-Docker runtimes. Follow [data preparation and execution](docs/setup.md) for
-source revisions, local paths, preparation commands, and single-case or panel
-runs. Large upstream repositories and container images are obtained from their
-original sources.
+The preflight makes no model calls. The second command sends one question.
+For Types II and III, follow the [setup guide](docs/setup.md) to prepare
+upstream tasks, workspaces and Docker images. For SCBench, install the host
+evaluator dependency with `python -m pip install -e '.[gateway,scbench]'`.
 
 ## Repository guide
 
@@ -114,15 +126,16 @@ original sources.
 
 ## Citation
 
-If you use LoopArena, please cite the [paper](https://arxiv.org/abs/2608.28281):
+If you use LoopArena, please cite our [ICLR 2027 paper](https://arxiv.org/abs/2608.28281).
 
 ```bibtex
-@article{wang2026looparenabenchmarkingmodelsruntime,
-  title={LoopArena: Benchmarking Models as Runtime Controllers for Loop Engineering},
-  author={Yi Wang and Haopeng Zhang and Chengxiang Huang and Rui Dai and Kaikui Liu and Piotr Koniusz and Xiangxiang Chu},
-  journal={arXiv preprint arXiv:2608.28281},
-  year={2026},
-  url={https://arxiv.org/abs/2608.28281}
+@inproceedings{wang2027looparena,
+  title = {{LoopArena}: Benchmarking Models as Runtime Controllers for Loop Engineering},
+  author = {Yi Wang and Haopeng Zhang and Chengxiang Huang and Rui Dai and
+            Kaikui Liu and Piotr Koniusz and Xiangxiang Chu},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
+  url = {https://arxiv.org/abs/2608.28281}
 }
 ```
 

@@ -68,6 +68,22 @@
           "cost_usd": 30.5644,
           "correct": 90,
           "questions": 160
+        },
+        {
+          "method": "Kimi K3",
+          "role": "controller",
+          "score": 61.25,
+          "cost_usd": 16.3001,
+          "correct": 98,
+          "questions": 160
+        },
+        {
+          "method": "GPT-5.6 Luna",
+          "role": "controller",
+          "score": 47.5,
+          "cost_usd": 0.7678,
+          "correct": 76,
+          "questions": 160
         }
       ]
     },
@@ -139,6 +155,22 @@
           "cost_usd": 10.8751,
           "successes": 141,
           "runs": 240
+        },
+        {
+          "method": "Kimi K3",
+          "role": "controller",
+          "score": 56.6667,
+          "cost_usd": 12.6614,
+          "successes": 136,
+          "runs": 240
+        },
+        {
+          "method": "GPT-5.6 Luna",
+          "role": "controller",
+          "score": 52.9167,
+          "cost_usd": 14.1421,
+          "successes": 127,
+          "runs": 240
         }
       ]
     },
@@ -209,6 +241,22 @@
           "score": 33.75,
           "cost_usd": 20.6288,
           "successes": 81,
+          "runs": 240
+        },
+        {
+          "method": "Kimi K3",
+          "role": "controller",
+          "score": 34.5833,
+          "cost_usd": 34.3228,
+          "successes": 83,
+          "runs": 240
+        },
+        {
+          "method": "GPT-5.6 Luna",
+          "role": "controller",
+          "score": 30.8333,
+          "cost_usd": 46.1507,
+          "successes": 74,
           "runs": 240
         }
       ]

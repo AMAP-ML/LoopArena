@@ -6,7 +6,7 @@ const state = {
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-const formatPercent = (value) => `${value.toFixed(2)}%`;
+const formatPercent = (value) => `${value.toFixed(state.setting === "type1" ? 3 : 2)}%`;
 const formatCost = (value) => `$${value.toFixed(2)}`;
 
 function rankRows(rows) {
@@ -58,8 +58,8 @@ function renderLeaderboard() {
     .join("");
 
   note.textContent = hasReferences
-    ? "Higher scores and lower costs are better. Reference policies are not ranked."
-    : "Higher scores and lower costs are better.";
+    ? "Costs are estimates without cache discounts. Reference policies are unranked."
+    : "Costs cover 160 Controller calls without cache discounts.";
   status.textContent = `${setting.label} results loaded; ${rows.length} rows shown.`;
 }
 
@@ -122,20 +122,21 @@ function wireLeaderboard() {
   });
 }
 
-function wireCopyButton() {
-  const button = $("[data-copy-quickstart]");
-  button.addEventListener("click", async () => {
-    const code = $(".terminal-card code").innerText;
-    try {
-      await navigator.clipboard.writeText(code.replace(/^\$ /gm, ""));
-      const oldText = button.textContent;
-      button.textContent = "Copied";
+function wireCopyButtons() {
+  $$(".copy-button").forEach((button) => {
+    const label = button.textContent;
+    const code = $("code", button.closest(".terminal-card"));
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent.replace(/^\$ /gm, ""));
+        button.textContent = "Copied";
+      } catch {
+        button.textContent = "Select the text above to copy";
+      }
       window.setTimeout(() => {
-        button.textContent = oldText;
+        button.textContent = label;
       }, 1600);
-    } catch {
-      button.textContent = "Select the commands above to copy";
-    }
+    });
   });
 }
 
@@ -150,7 +151,7 @@ function wireMotion() {
     $$(".section-harness .center-heading, .section-harness .harness-frame"),
     $$(".section-benchmark .split-heading, .section-benchmark .ladder-card"),
     $$(".section-quickstart .quickstart-copy, .section-quickstart .terminal-card"),
-    $$(".team-section .team-callout"),
+    $$(".citation-section .news-layout > div"),
   ];
   const items = [...new Set(groups.flat())];
 
@@ -183,6 +184,6 @@ function wireMotion() {
 
 wireNavigation();
 wireLeaderboard();
-wireCopyButton();
+wireCopyButtons();
 wireMotion();
 loadResults();
