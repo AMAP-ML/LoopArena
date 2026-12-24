@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  Official implementation of <a href="https://arxiv.org/abs/2608.28281"><strong>LoopArena: Benchmarking Models as Runtime Controllers for Loop Engineering</strong></a> (ICLR 2027).
+  Official implementation of <a href="https://arxiv.org/abs/2608.28281"><strong>LoopArena</strong></a> (ICLR&nbsp;2027).
 </p>
 <p align="center">
   <strong>DreamX Team</strong><br>
